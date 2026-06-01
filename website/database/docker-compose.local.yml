@@ -1,0 +1,22 @@
+services:
+  tirisk-postgres:
+    image: postgres:16-alpine
+    container_name: tirisk-postgres-local
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tirisk_local
+      POSTGRES_USER: tirisk
+      POSTGRES_PASSWORD: tirisk_local_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - tirisk_postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tirisk -d tirisk_local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  tirisk_postgres_data:

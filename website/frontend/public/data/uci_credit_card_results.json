@@ -1,0 +1,597 @@
+{
+  "dataset": "UCI Default of Credit Card Clients",
+  "n_rows": 30000,
+  "default_rate": 0.2212,
+  "splits": {
+    "train": 24000,
+    "validation": 4800,
+    "test": 6000
+  },
+  "variants": {
+    "application_only": {
+      "name": "application_only",
+      "n_features": 5,
+      "validation_auc": 0.6409662205939106,
+      "test_auc": 0.606208911331607,
+      "threshold": 0.29,
+      "metrics": {
+        "auc": 0.606208911331607,
+        "auc_ci_lo": 0.5902932362773341,
+        "auc_ci_hi": 0.6225532051671333,
+        "f1": 0.3848768054375531,
+        "precision": 0.26796805678793256,
+        "recall": 0.6827430293896006,
+        "specificity": 0.47036165204365504,
+        "gmean": 0.566688749866258,
+        "ks": 0.16104218126191427,
+        "threshold": 0.29
+      },
+      "top_features": [
+        {
+          "feature": "LIMIT_BAL",
+          "importance": 94.0
+        },
+        {
+          "feature": "AGE",
+          "importance": 85.0
+        },
+        {
+          "feature": "EDUCATION",
+          "importance": 46.0
+        },
+        {
+          "feature": "SEX",
+          "importance": 34.0
+        },
+        {
+          "feature": "MARRIAGE",
+          "importance": 32.0
+        }
+      ]
+    },
+    "history_raw_only": {
+      "name": "history_raw_only",
+      "n_features": 18,
+      "validation_auc": 0.7685647430219893,
+      "test_auc": 0.7717432198405727,
+      "threshold": 0.5099999999999999,
+      "metrics": {
+        "auc": 0.7717432198405727,
+        "auc_ci_lo": 0.7568818620787066,
+        "auc_ci_hi": 0.7894844254965749,
+        "f1": 0.534371825262445,
+        "precision": 0.48523985239852396,
+        "recall": 0.5945742275810098,
+        "specificity": 0.8208859405093087,
+        "gmean": 0.6986255248775506,
+        "ks": 0.4185467316855427,
+        "threshold": 0.5099999999999999
+      },
+      "top_features": [
+        {
+          "feature": "BILL_AMT1",
+          "importance": 369.0
+        },
+        {
+          "feature": "PAY_AMT6",
+          "importance": 263.0
+        },
+        {
+          "feature": "PAY_AMT2",
+          "importance": 260.0
+        },
+        {
+          "feature": "PAY_AMT3",
+          "importance": 258.0
+        },
+        {
+          "feature": "PAY_AMT1",
+          "importance": 250.0
+        },
+        {
+          "feature": "BILL_AMT2",
+          "importance": 231.0
+        },
+        {
+          "feature": "PAY_AMT5",
+          "importance": 213.0
+        },
+        {
+          "feature": "PAY_AMT4",
+          "importance": 202.0
+        },
+        {
+          "feature": "PAY_0",
+          "importance": 188.0
+        },
+        {
+          "feature": "BILL_AMT6",
+          "importance": 188.0
+        },
+        {
+          "feature": "BILL_AMT4",
+          "importance": 184.0
+        },
+        {
+          "feature": "BILL_AMT5",
+          "importance": 160.0
+        },
+        {
+          "feature": "BILL_AMT3",
+          "importance": 150.0
+        },
+        {
+          "feature": "PAY_3",
+          "importance": 136.0
+        },
+        {
+          "feature": "PAY_2",
+          "importance": 114.0
+        },
+        {
+          "feature": "PAY_6",
+          "importance": 106.0
+        },
+        {
+          "feature": "PAY_5",
+          "importance": 84.0
+        },
+        {
+          "feature": "PAY_4",
+          "importance": 68.0
+        }
+      ]
+    },
+    "history_engineered_only": {
+      "name": "history_engineered_only",
+      "n_features": 8,
+      "validation_auc": 0.7596203645765635,
+      "test_auc": 0.7590920987680999,
+      "threshold": 0.4799999999999999,
+      "metrics": {
+        "auc": 0.7590920987680999,
+        "auc_ci_lo": 0.7443016490750378,
+        "auc_ci_hi": 0.7763673793030559,
+        "f1": 0.5163790066924974,
+        "precision": 0.48478835978835977,
+        "recall": 0.5523737754333082,
+        "specificity": 0.8332976674513161,
+        "gmean": 0.6784480662732062,
+        "ks": 0.4056099341549226,
+        "threshold": 0.4799999999999999
+      },
+      "top_features": [
+        {
+          "feature": "PAY_TO_BILL_RATIO",
+          "importance": 191.0
+        },
+        {
+          "feature": "BILL_AMT_MEAN",
+          "importance": 161.0
+        },
+        {
+          "feature": "PAY_AMT_MAX",
+          "importance": 158.0
+        },
+        {
+          "feature": "PAY_AMT_MEAN",
+          "importance": 154.0
+        },
+        {
+          "feature": "PAY_STATUS_MEAN",
+          "importance": 152.0
+        },
+        {
+          "feature": "BILL_AMT_MAX",
+          "importance": 130.0
+        },
+        {
+          "feature": "PAY_STATUS_MAX",
+          "importance": 95.0
+        },
+        {
+          "feature": "PAY_STATUS_LATE_COUNT",
+          "importance": 21.0
+        }
+      ]
+    },
+    "application_plus_history_raw": {
+      "name": "application_plus_history_raw",
+      "n_features": 23,
+      "validation_auc": 0.7755183190100348,
+      "test_auc": 0.7783245023319358,
+      "threshold": 0.5299999999999999,
+      "metrics": {
+        "auc": 0.7783245023319358,
+        "auc_ci_lo": 0.765039784152965,
+        "auc_ci_hi": 0.79530539970205,
+        "f1": 0.5339136742836417,
+        "precision": 0.5146853146853146,
+        "recall": 0.5546345139412208,
+        "specificity": 0.8514872672801198,
+        "gmean": 0.6872148329416701,
+        "ks": 0.4260654328905442,
+        "threshold": 0.5299999999999999
+      },
+      "top_features": [
+        {
+          "feature": "BILL_AMT1",
+          "importance": 275.0
+        },
+        {
+          "feature": "LIMIT_BAL",
+          "importance": 273.0
+        },
+        {
+          "feature": "AGE",
+          "importance": 227.0
+        },
+        {
+          "feature": "PAY_AMT2",
+          "importance": 173.0
+        },
+        {
+          "feature": "PAY_AMT1",
+          "importance": 148.0
+        },
+        {
+          "feature": "BILL_AMT2",
+          "importance": 139.0
+        },
+        {
+          "feature": "PAY_AMT3",
+          "importance": 128.0
+        },
+        {
+          "feature": "PAY_AMT6",
+          "importance": 123.0
+        },
+        {
+          "feature": "PAY_0",
+          "importance": 121.0
+        },
+        {
+          "feature": "PAY_3",
+          "importance": 117.0
+        },
+        {
+          "feature": "PAY_AMT5",
+          "importance": 114.0
+        },
+        {
+          "feature": "BILL_AMT4",
+          "importance": 106.0
+        },
+        {
+          "feature": "EDUCATION",
+          "importance": 96.0
+        },
+        {
+          "feature": "PAY_AMT4",
+          "importance": 94.0
+        },
+        {
+          "feature": "PAY_2",
+          "importance": 89.0
+        },
+        {
+          "feature": "BILL_AMT5",
+          "importance": 87.0
+        },
+        {
+          "feature": "BILL_AMT6",
+          "importance": 85.0
+        },
+        {
+          "feature": "BILL_AMT3",
+          "importance": 80.0
+        },
+        {
+          "feature": "PAY_6",
+          "importance": 69.0
+        },
+        {
+          "feature": "PAY_4",
+          "importance": 59.0
+        }
+      ]
+    },
+    "application_plus_history_engineered": {
+      "name": "application_plus_history_engineered",
+      "n_features": 13,
+      "validation_auc": 0.7738373592734668,
+      "test_auc": 0.7707469403269209,
+      "threshold": 0.5499999999999999,
+      "metrics": {
+        "auc": 0.7707469403269209,
+        "auc_ci_lo": 0.7561746183293089,
+        "auc_ci_hi": 0.7872284042926867,
+        "f1": 0.5225637671680837,
+        "precision": 0.4615829000577701,
+        "recall": 0.6021100226073851,
+        "specificity": 0.8005563877594692,
+        "gmean": 0.6942787802693818,
+        "ks": 0.41051731225138366,
+        "threshold": 0.5499999999999999
+      },
+      "top_features": [
+        {
+          "feature": "PAY_TO_BILL_RATIO",
+          "importance": 762.0
+        },
+        {
+          "feature": "BILL_AMT_MEAN",
+          "importance": 663.0
+        },
+        {
+          "feature": "AGE",
+          "importance": 642.0
+        },
+        {
+          "feature": "BILL_AMT_MAX",
+          "importance": 639.0
+        },
+        {
+          "feature": "LIMIT_BAL",
+          "importance": 609.0
+        },
+        {
+          "feature": "PAY_AMT_MEAN",
+          "importance": 607.0
+        },
+        {
+          "feature": "PAY_AMT_MAX",
+          "importance": 605.0
+        },
+        {
+          "feature": "PAY_STATUS_MEAN",
+          "importance": 513.0
+        },
+        {
+          "feature": "EDUCATION",
+          "importance": 230.0
+        },
+        {
+          "feature": "PAY_STATUS_MAX",
+          "importance": 213.0
+        },
+        {
+          "feature": "MARRIAGE",
+          "importance": 108.0
+        },
+        {
+          "feature": "SEX",
+          "importance": 70.0
+        },
+        {
+          "feature": "PAY_STATUS_LATE_COUNT",
+          "importance": 62.0
+        }
+      ]
+    },
+    "application_plus_all_history": {
+      "name": "application_plus_all_history",
+      "n_features": 31,
+      "validation_auc": 0.7824565288143654,
+      "test_auc": 0.7804682449209177,
+      "threshold": 0.61,
+      "metrics": {
+        "auc": 0.7804682449209177,
+        "auc_ci_lo": 0.7655974349627142,
+        "auc_ci_hi": 0.7977036218058193,
+        "f1": 0.5376260667183863,
+        "precision": 0.5539568345323741,
+        "recall": 0.5222305953278071,
+        "specificity": 0.8805906270062058,
+        "gmean": 0.6781381624577235,
+        "ks": 0.4262991022034742,
+        "threshold": 0.61
+      },
+      "top_features": [
+        {
+          "feature": "BILL_AMT1",
+          "importance": 365.0
+        },
+        {
+          "feature": "PAY_TO_BILL_RATIO",
+          "importance": 348.0
+        },
+        {
+          "feature": "LIMIT_BAL",
+          "importance": 342.0
+        },
+        {
+          "feature": "AGE",
+          "importance": 324.0
+        },
+        {
+          "feature": "PAY_AMT2",
+          "importance": 256.0
+        },
+        {
+          "feature": "PAY_AMT3",
+          "importance": 246.0
+        },
+        {
+          "feature": "PAY_AMT6",
+          "importance": 221.0
+        },
+        {
+          "feature": "PAY_AMT_MAX",
+          "importance": 207.0
+        },
+        {
+          "feature": "BILL_AMT5",
+          "importance": 201.0
+        },
+        {
+          "feature": "PAY_AMT1",
+          "importance": 198.0
+        },
+        {
+          "feature": "BILL_AMT2",
+          "importance": 192.0
+        },
+        {
+          "feature": "EDUCATION",
+          "importance": 170.0
+        },
+        {
+          "feature": "PAY_AMT_MEAN",
+          "importance": 168.0
+        },
+        {
+          "feature": "BILL_AMT_MAX",
+          "importance": 166.0
+        },
+        {
+          "feature": "PAY_0",
+          "importance": 158.0
+        },
+        {
+          "feature": "BILL_AMT_MEAN",
+          "importance": 157.0
+        },
+        {
+          "feature": "PAY_AMT5",
+          "importance": 153.0
+        },
+        {
+          "feature": "PAY_AMT4",
+          "importance": 152.0
+        },
+        {
+          "feature": "BILL_AMT4",
+          "importance": 146.0
+        },
+        {
+          "feature": "PAY_STATUS_MEAN",
+          "importance": 144.0
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "baseline": "application_only",
+    "challenger": "application_plus_all_history",
+    "delong_challenger_vs_baseline": {
+      "auc_a": 0.7804682449209177,
+      "auc_b": 0.606208911331607,
+      "diff": 0.17425933358931067,
+      "z": 18.860363723746072,
+      "p_value": 0.0
+    }
+  },
+  "best_model": {
+    "name": "application_plus_all_history",
+    "test_auc": 0.7804682449209177,
+    "ece_uncalibrated": 0.1961927322194725,
+    "ece_calibrated": 0.011609286796653734,
+    "brier_uncalibrated": 0.17763192744391165,
+    "brier_calibrated": 0.1351769008483636,
+    "top_features": [
+      {
+        "feature": "BILL_AMT1",
+        "importance": 365.0
+      },
+      {
+        "feature": "PAY_TO_BILL_RATIO",
+        "importance": 348.0
+      },
+      {
+        "feature": "LIMIT_BAL",
+        "importance": 342.0
+      },
+      {
+        "feature": "AGE",
+        "importance": 324.0
+      },
+      {
+        "feature": "PAY_AMT2",
+        "importance": 256.0
+      },
+      {
+        "feature": "PAY_AMT3",
+        "importance": 246.0
+      },
+      {
+        "feature": "PAY_AMT6",
+        "importance": 221.0
+      },
+      {
+        "feature": "PAY_AMT_MAX",
+        "importance": 207.0
+      },
+      {
+        "feature": "BILL_AMT5",
+        "importance": 201.0
+      },
+      {
+        "feature": "PAY_AMT1",
+        "importance": 198.0
+      },
+      {
+        "feature": "BILL_AMT2",
+        "importance": 192.0
+      },
+      {
+        "feature": "EDUCATION",
+        "importance": 170.0
+      },
+      {
+        "feature": "PAY_AMT_MEAN",
+        "importance": 168.0
+      },
+      {
+        "feature": "BILL_AMT_MAX",
+        "importance": 166.0
+      },
+      {
+        "feature": "PAY_0",
+        "importance": 158.0
+      },
+      {
+        "feature": "BILL_AMT_MEAN",
+        "importance": 157.0
+      },
+      {
+        "feature": "PAY_AMT5",
+        "importance": 153.0
+      },
+      {
+        "feature": "PAY_AMT4",
+        "importance": 152.0
+      },
+      {
+        "feature": "BILL_AMT4",
+        "importance": 146.0
+      },
+      {
+        "feature": "PAY_STATUS_MEAN",
+        "importance": 144.0
+      }
+    ]
+  },
+  "config": {
+    "splits": {
+      "test_size": 0.2,
+      "validation_size": 0.2,
+      "random_state": 42
+    },
+    "booster": {
+      "n_estimators": 500,
+      "learning_rate": 0.03,
+      "max_depth": 5,
+      "num_leaves": 31,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_alpha": 0.1,
+      "reg_lambda": 0.1,
+      "min_child_samples": 20
+    },
+    "comparison": {
+      "baseline": "application_only",
+      "challenger": "application_plus_all_history"
+    }
+  }
+}

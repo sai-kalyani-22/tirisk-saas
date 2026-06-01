@@ -1,0 +1,685 @@
+{
+  "dataset": "HMDA 2024 Snapshot National Loan-Level Dataset",
+  "task": "approval_probability_and_fair_lending_segments",
+  "mode": "sampled",
+  "max_rows": 500000,
+  "filters": {
+    "action_taken": "1 originated or 3 denied",
+    "loan_type": "1 conventional",
+    "loan_purpose": "1 home purchase",
+    "lien_status": "1 first lien",
+    "occupancy_type": "1 principal residence",
+    "construction_method": "1 site-built",
+    "dwelling": "Single Family (1-4 Units)",
+    "reverse_mortgage": "2 no",
+    "open_end_line_of_credit": "2 no",
+    "business_or_commercial_purpose": "2 no"
+  },
+  "n_rows": 500000,
+  "approval_rate": 0.912726,
+  "splits": {
+    "fit": 320000,
+    "validation": 80000,
+    "test": 100000
+  },
+  "model": {
+    "name": "approval_probability_lightgbm_excluding_protected_demographics",
+    "n_features": 570,
+    "validation_auc": 0.8838751870798658,
+    "test_auc": 0.8796511918239893,
+    "test_auc_calibrated": 0.8795867800755852,
+    "threshold": 0.5099999999999999,
+    "ece_uncalibrated": 0.003545363449203199,
+    "ece_calibrated": 0.0025656425792805492,
+    "brier_uncalibrated": 0.03958533136101987,
+    "brier_calibrated": 0.03960282943103525,
+    "metrics": {
+      "auc": 0.8796511918239893,
+      "auc_ci_lo": 0.8749189305574854,
+      "auc_ci_hi": 0.8846876264790918,
+      "f1": 0.9757730795274998,
+      "precision": 0.9576164808388097,
+      "recall": 0.9946314901449498,
+      "specificity": 0.5395897788472557,
+      "gmean": 0.7325933290727058,
+      "ks": 0.6203105181714216,
+      "threshold": 0.5099999999999999
+    },
+    "top_features": [
+      {
+        "feature": "combined_loan_to_value_ratio",
+        "importance": 2219.0
+      },
+      {
+        "feature": "income",
+        "importance": 1935.0
+      },
+      {
+        "feature": "property_value",
+        "importance": 1831.0
+      },
+      {
+        "feature": "tract_minority_population_percent",
+        "importance": 1571.0
+      },
+      {
+        "feature": "loan_amount",
+        "importance": 1379.0
+      },
+      {
+        "feature": "tract_one_to_four_family_homes",
+        "importance": 1228.0
+      },
+      {
+        "feature": "tract_population",
+        "importance": 1156.0
+      },
+      {
+        "feature": "ffiec_msa_md_median_family_income",
+        "importance": 1119.0
+      },
+      {
+        "feature": "tract_to_msa_income_percentage",
+        "importance": 1055.0
+      },
+      {
+        "feature": "tract_median_age_of_housing_units",
+        "importance": 1026.0
+      },
+      {
+        "feature": "tract_owner_occupied_units",
+        "importance": 965.0
+      },
+      {
+        "feature": "loan_term",
+        "importance": 506.0
+      },
+      {
+        "feature": "aus_1_6",
+        "importance": 496.0
+      },
+      {
+        "feature": "submission_of_application_1",
+        "importance": 364.0
+      },
+      {
+        "feature": "aus_1_1",
+        "importance": 262.0
+      },
+      {
+        "feature": "initially_payable_to_institution_3",
+        "importance": 228.0
+      },
+      {
+        "feature": "state_code_FL",
+        "importance": 221.0
+      },
+      {
+        "feature": "debt_to_income_ratio__60",
+        "importance": 210.0
+      },
+      {
+        "feature": "co_applicant_credit_score_type_9",
+        "importance": 208.0
+      },
+      {
+        "feature": "aus_1_2",
+        "importance": 204.0
+      },
+      {
+        "feature": "debt_to_income_ratio_50_60",
+        "importance": 203.0
+      },
+      {
+        "feature": "debt_to_income_ratio_Missing",
+        "importance": 182.0
+      },
+      {
+        "feature": "applicant_credit_score_type_7",
+        "importance": 181.0
+      },
+      {
+        "feature": "state_code_NC",
+        "importance": 178.0
+      },
+      {
+        "feature": "applicant_credit_score_type_9",
+        "importance": 177.0
+      },
+      {
+        "feature": "debt_to_income_ratio__20",
+        "importance": 155.0
+      },
+      {
+        "feature": "state_code_WI",
+        "importance": 133.0
+      },
+      {
+        "feature": "initially_payable_to_institution_1",
+        "importance": 129.0
+      },
+      {
+        "feature": "co_applicant_credit_score_type_10",
+        "importance": 127.0
+      },
+      {
+        "feature": "co_applicant_credit_score_type_1",
+        "importance": 124.0
+      }
+    ],
+    "excluded_from_model_but_reported_as_segments": [
+      "derived_race",
+      "derived_ethnicity",
+      "derived_sex"
+    ]
+  },
+  "segments": {
+    "derived_race": [
+      {
+        "segment": "White",
+        "n": 66697,
+        "approval_rate": 0.9231149826828793,
+        "mean_predicted_approval": 0.9205698609704521,
+        "auc": 0.8758620406454419
+      },
+      {
+        "segment": "Race Not Available",
+        "n": 12619,
+        "approval_rate": 0.8957128140106189,
+        "mean_predicted_approval": 0.9011457508294778,
+        "auc": 0.8845956919740757
+      },
+      {
+        "segment": "Asian",
+        "n": 11644,
+        "approval_rate": 0.9135176915149433,
+        "mean_predicted_approval": 0.9146178046555183,
+        "auc": 0.865207904917528
+      },
+      {
+        "segment": "Black or African American",
+        "n": 5494,
+        "approval_rate": 0.8259919912631962,
+        "mean_predicted_approval": 0.8429562964014311,
+        "auc": 0.8705715658198274
+      },
+      {
+        "segment": "Joint",
+        "n": 2768,
+        "approval_rate": 0.9364161849710982,
+        "mean_predicted_approval": 0.9296819055709707,
+        "auc": 0.917704606832211
+      },
+      {
+        "segment": "American Indian or Alaska Native",
+        "n": 481,
+        "approval_rate": 0.8316008316008316,
+        "mean_predicted_approval": 0.863048568717534,
+        "auc": 0.893287037037037
+      }
+    ],
+    "derived_ethnicity": [
+      {
+        "segment": "Not Hispanic or Latino",
+        "n": 75614,
+        "approval_rate": 0.9209273414976062,
+        "mean_predicted_approval": 0.9201108017879815,
+        "auc": 0.8759635700130561
+      },
+      {
+        "segment": "Ethnicity Not Available",
+        "n": 11284,
+        "approval_rate": 0.9012761432116271,
+        "mean_predicted_approval": 0.9041624157218388,
+        "auc": 0.8934783280285418
+      },
+      {
+        "segment": "Hispanic or Latino",
+        "n": 10278,
+        "approval_rate": 0.8638840241292081,
+        "mean_predicted_approval": 0.8678067167437512,
+        "auc": 0.8662710263738818
+      },
+      {
+        "segment": "Joint",
+        "n": 2818,
+        "approval_rate": 0.9169623846699787,
+        "mean_predicted_approval": 0.9188981330929973,
+        "auc": 0.8867289830912122
+      }
+    ],
+    "derived_sex": [
+      {
+        "segment": "Joint",
+        "n": 41230,
+        "approval_rate": 0.9309483385884065,
+        "mean_predicted_approval": 0.9308733016985997,
+        "auc": 0.8798548553955396
+      },
+      {
+        "segment": "Male",
+        "n": 31987,
+        "approval_rate": 0.90258542532904,
+        "mean_predicted_approval": 0.9032506381858896,
+        "auc": 0.8713483540990558
+      },
+      {
+        "segment": "Female",
+        "n": 22211,
+        "approval_rate": 0.8961775696726847,
+        "mean_predicted_approval": 0.8951773118803336,
+        "auc": 0.8793849274949331
+      },
+      {
+        "segment": "Sex Not Available",
+        "n": 4572,
+        "approval_rate": 0.899825021872266,
+        "mean_predicted_approval": 0.9043318592434638,
+        "auc": 0.8875888169696403
+      }
+    ],
+    "applicant_age": [
+      {
+        "segment": "25-34",
+        "n": 32170,
+        "approval_rate": 0.9264221324215107,
+        "mean_predicted_approval": 0.9286924653314561,
+        "auc": 0.8691946216431146
+      },
+      {
+        "segment": "35-44",
+        "n": 27420,
+        "approval_rate": 0.912326768781911,
+        "mean_predicted_approval": 0.9106196970625545,
+        "auc": 0.8831074235617324
+      },
+      {
+        "segment": "45-54",
+        "n": 15941,
+        "approval_rate": 0.8963051251489869,
+        "mean_predicted_approval": 0.8965111781345146,
+        "auc": 0.8793049252470482
+      },
+      {
+        "segment": "55-64",
+        "n": 11301,
+        "approval_rate": 0.8996548977966552,
+        "mean_predicted_approval": 0.9001993357551987,
+        "auc": 0.8868282399969885
+      },
+      {
+        "segment": "65-74",
+        "n": 6231,
+        "approval_rate": 0.9215214251324025,
+        "mean_predicted_approval": 0.9197591876216402,
+        "auc": 0.8915117253915646
+      },
+      {
+        "segment": "<25",
+        "n": 5171,
+        "approval_rate": 0.9019532005414813,
+        "mean_predicted_approval": 0.9007770153725342,
+        "auc": 0.8564164729803336
+      },
+      {
+        "segment": ">74",
+        "n": 1729,
+        "approval_rate": 0.9126662810873337,
+        "mean_predicted_approval": 0.9119267490485297,
+        "auc": 0.8983708105658097
+      }
+    ],
+    "state_code": [
+      {
+        "segment": "TX",
+        "n": 9059,
+        "approval_rate": 0.9051771718732752,
+        "mean_predicted_approval": 0.9051770136449825,
+        "auc": 0.9008745989380732
+      },
+      {
+        "segment": "CA",
+        "n": 7843,
+        "approval_rate": 0.8944281524926686,
+        "mean_predicted_approval": 0.8926588146761582,
+        "auc": 0.8668089600958608
+      },
+      {
+        "segment": "FL",
+        "n": 7115,
+        "approval_rate": 0.8607167955024596,
+        "mean_predicted_approval": 0.8599548317193846,
+        "auc": 0.8954193225640826
+      },
+      {
+        "segment": "NY",
+        "n": 5608,
+        "approval_rate": 0.9186875891583453,
+        "mean_predicted_approval": 0.9204913871495288,
+        "auc": 0.8576553476081508
+      },
+      {
+        "segment": "IL",
+        "n": 5594,
+        "approval_rate": 0.9267071862710047,
+        "mean_predicted_approval": 0.9295590827374456,
+        "auc": 0.8586118638964166
+      },
+      {
+        "segment": "OH",
+        "n": 5138,
+        "approval_rate": 0.9336317633320358,
+        "mean_predicted_approval": 0.9325760547032115,
+        "auc": 0.865555023698218
+      },
+      {
+        "segment": "NC",
+        "n": 5020,
+        "approval_rate": 0.9185258964143427,
+        "mean_predicted_approval": 0.9159264409180419,
+        "auc": 0.86983767423388
+      },
+      {
+        "segment": "PA",
+        "n": 4046,
+        "approval_rate": 0.9330202669303015,
+        "mean_predicted_approval": 0.9288764111653176,
+        "auc": 0.8293511888761271
+      },
+      {
+        "segment": "GA",
+        "n": 3419,
+        "approval_rate": 0.9160573267037145,
+        "mean_predicted_approval": 0.9113434744766049,
+        "auc": 0.8814196270041518
+      },
+      {
+        "segment": "MI",
+        "n": 3324,
+        "approval_rate": 0.9235860409145608,
+        "mean_predicted_approval": 0.9208578176793405,
+        "auc": 0.9128946625971428
+      },
+      {
+        "segment": "NJ",
+        "n": 3051,
+        "approval_rate": 0.9216650278597182,
+        "mean_predicted_approval": 0.9266302706557443,
+        "auc": 0.8810187361993131
+      },
+      {
+        "segment": "VA",
+        "n": 2388,
+        "approval_rate": 0.9262981574539364,
+        "mean_predicted_approval": 0.9212001085100527,
+        "auc": 0.8748445976491863
+      },
+      {
+        "segment": "CO",
+        "n": 2135,
+        "approval_rate": 0.9362997658079625,
+        "mean_predicted_approval": 0.9344990888964629,
+        "auc": 0.8841203690080335
+      },
+      {
+        "segment": "AZ",
+        "n": 2125,
+        "approval_rate": 0.9251764705882353,
+        "mean_predicted_approval": 0.9238810781225659,
+        "auc": 0.8999468959736912
+      },
+      {
+        "segment": "MO",
+        "n": 2110,
+        "approval_rate": 0.9355450236966825,
+        "mean_predicted_approval": 0.9346383254840529,
+        "auc": 0.855351183026402
+      },
+      {
+        "segment": "MA",
+        "n": 2076,
+        "approval_rate": 0.9248554913294798,
+        "mean_predicted_approval": 0.9262838512746276,
+        "auc": 0.8327023237179487
+      },
+      {
+        "segment": "WA",
+        "n": 2066,
+        "approval_rate": 0.9278799612778316,
+        "mean_predicted_approval": 0.9327703762502975,
+        "auc": 0.8417374743114415
+      },
+      {
+        "segment": "MN",
+        "n": 2056,
+        "approval_rate": 0.936284046692607,
+        "mean_predicted_approval": 0.9468573265471021,
+        "auc": 0.8274888470308318
+      },
+      {
+        "segment": "IN",
+        "n": 2016,
+        "approval_rate": 0.9295634920634921,
+        "mean_predicted_approval": 0.9315176044667979,
+        "auc": 0.8470714897710704
+      },
+      {
+        "segment": "SC",
+        "n": 1960,
+        "approval_rate": 0.923469387755102,
+        "mean_predicted_approval": 0.9273167890635967,
+        "auc": 0.8749742173112339
+      },
+      {
+        "segment": "TN",
+        "n": 1940,
+        "approval_rate": 0.9226804123711341,
+        "mean_predicted_approval": 0.9313906824265455,
+        "auc": 0.8383798882681563
+      },
+      {
+        "segment": "WI",
+        "n": 1915,
+        "approval_rate": 0.9394255874673629,
+        "mean_predicted_approval": 0.9411608184022175,
+        "auc": 0.807606237181576
+      },
+      {
+        "segment": "MD",
+        "n": 1798,
+        "approval_rate": 0.9121245828698554,
+        "mean_predicted_approval": 0.9170446803042841,
+        "auc": 0.823857672121025
+      },
+      {
+        "segment": "KY",
+        "n": 1436,
+        "approval_rate": 0.9373259052924791,
+        "mean_predicted_approval": 0.9349119360786141,
+        "auc": 0.8770265808155853
+      },
+      {
+        "segment": "OR",
+        "n": 1192,
+        "approval_rate": 0.9354026845637584,
+        "mean_predicted_approval": 0.9342721868769672,
+        "auc": 0.8940422805893657
+      },
+      {
+        "segment": "AL",
+        "n": 1180,
+        "approval_rate": 0.926271186440678,
+        "mean_predicted_approval": 0.929782541849386,
+        "auc": 0.8856884458045452
+      },
+      {
+        "segment": "CT",
+        "n": 1168,
+        "approval_rate": 0.9289383561643836,
+        "mean_predicted_approval": 0.9350577589673469,
+        "auc": 0.8193437343845428
+      },
+      {
+        "segment": "OK",
+        "n": 1130,
+        "approval_rate": 0.9141592920353983,
+        "mean_predicted_approval": 0.9024029927808437,
+        "auc": 0.9123212343190187
+      },
+      {
+        "segment": "NV",
+        "n": 894,
+        "approval_rate": 0.8501118568232662,
+        "mean_predicted_approval": 0.8572855600585222,
+        "auc": 0.9005302435192458
+      },
+      {
+        "segment": "NE",
+        "n": 780,
+        "approval_rate": 0.941025641025641,
+        "mean_predicted_approval": 0.9460348337001584,
+        "auc": 0.8561189432531692
+      }
+    ]
+  },
+  "denial_reasons": [
+    {
+      "denial_reason_1": "1",
+      "count": 15447
+    },
+    {
+      "denial_reason_1": "4",
+      "count": 7625
+    },
+    {
+      "denial_reason_1": "7",
+      "count": 4950
+    },
+    {
+      "denial_reason_1": "3",
+      "count": 4532
+    },
+    {
+      "denial_reason_1": "6",
+      "count": 3762
+    },
+    {
+      "denial_reason_1": "9",
+      "count": 3669
+    },
+    {
+      "denial_reason_1": "5",
+      "count": 2527
+    },
+    {
+      "denial_reason_1": "2",
+      "count": 1085
+    },
+    {
+      "denial_reason_1": "8",
+      "count": 40
+    }
+  ],
+  "top_institutions_by_filtered_count": [
+    {
+      "lei": "7H6GLXDRUGQFU57RNE97",
+      "count": 57652
+    },
+    {
+      "lei": "549300U3721PJGQZYY68",
+      "count": 33482
+    },
+    {
+      "lei": "6BYL5QZYBDK8S7L73M02",
+      "count": 29613
+    },
+    {
+      "lei": "RVDPPPGHCGZ40J4VQ731",
+      "count": 16620
+    },
+    {
+      "lei": "SS1TRMSN6BRNMOREEV51",
+      "count": 14764
+    },
+    {
+      "lei": "5493004WMLN60ZJ2ON46",
+      "count": 14560
+    },
+    {
+      "lei": "549300RPOGWJRH63HS39",
+      "count": 13630
+    },
+    {
+      "lei": "549300121SF0K2LN2804",
+      "count": 12996
+    },
+    {
+      "lei": "2WHM8VNJH63UN14OL754",
+      "count": 12912
+    },
+    {
+      "lei": "54930043BMDE130FJ617",
+      "count": 11533
+    },
+    {
+      "lei": "549300KBWX4NV5Q1E376",
+      "count": 10127
+    },
+    {
+      "lei": "549300KIOYNU323LVJ37",
+      "count": 9657
+    },
+    {
+      "lei": "549300SHE1JTCOWBP090",
+      "count": 8551
+    },
+    {
+      "lei": "549300MZ8VZJOVC63092",
+      "count": 7935
+    },
+    {
+      "lei": "DRMSV1Q0EKMEXLAU1P80",
+      "count": 7165
+    },
+    {
+      "lei": "549300XWUSRVVOHPRY47",
+      "count": 6980
+    },
+    {
+      "lei": "549300UI36AJZ0WZ4U93",
+      "count": 6474
+    },
+    {
+      "lei": "549300RWXUAFD1WAE410",
+      "count": 5438
+    },
+    {
+      "lei": "N8T7HW55LK5D2ORCKP39",
+      "count": 5299
+    },
+    {
+      "lei": "C5654JQHZUHN0772B561",
+      "count": 5230
+    },
+    {
+      "lei": "549300OPCWU6E72WUT29",
+      "count": 5127
+    },
+    {
+      "lei": "WWB2V0FCW3A0EE3ZJN75",
+      "count": 4784
+    },
+    {
+      "lei": "549300VORTI31GZTJL53",
+      "count": 4775
+    },
+    {
+      "lei": "549300LYRWPSYPK6S325",
+      "count": 4050
+    },
+    {
+      "lei": "549300DMYENRV818D594",
+      "count": 3653
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "dataset": "Fannie Mae Single-Family Loan Performance",
+  "quarters": [
+    "2018Q1",
+    "2018Q2",
+    "2018Q3",
+    "2018Q4",
+    "2019Q1",
+    "2019Q2",
+    "2019Q3",
+    "2019Q4"
+  ],
+  "mode": "full",
+  "max_loans_per_quarter": null,
+  "label": {
+    "name": "target_default_13_36",
+    "definition": "Positive if loan ages 12-35 contain Current Loan Delinquency Status >= 3, Zero Balance Code in {02 third-party sale, 03 short sale, 09 deed-in-lieu/REO, 15 non-performing note sale, 97 delinquency credit event, 98 other credit event}, a foreclosure date, nonzero credit-event gain/loss, or foreclosure principal write-off. Loan ages 0-11 are used as first 12 monthly observations.",
+    "excluded_zero_balance_codes": {
+      "01": "prepaid or matured",
+      "06": "repurchased",
+      "16": "reperforming note sale",
+      "96": "non-credit removal"
+    }
+  },
+  "n_rows": 3316801,
+  "positive_rate": 0.05965145331299647,
+  "target_component_rates": {
+    "serious_dq": 0.05965145331299647,
+    "credit_event_zero_balance": 0.0,
+    "foreclosure_event": 0.0,
+    "loss_event": 0.0
+  },
+  "split_counts": {
+    "train": 1656998,
+    "validation": 578749,
+    "test": 1081054
+  },
+  "variants": {
+    "origination_only": {
+      "name": "origination_only",
+      "n_features": 81,
+      "validation_auc": 0.7605791448306332,
+      "test_auc": 0.7666237357618366,
+      "test_auc_calibrated": 0.7664864401577364,
+      "threshold": 0.6699999999999999,
+      "ece_uncalibrated": 0.3122895879707423,
+      "ece_calibrated": 0.0052441339162407246,
+      "brier_uncalibrated": 0.1699738953946781,
+      "brier_calibrated": 0.04634352807006478,
+      "metrics": {
+        "auc": 0.7666237357618366,
+        "auc_ci_lo": 0.7645205750963396,
+        "auc_ci_hi": 0.7681932885697257,
+        "f1": 0.22362424627102506,
+        "precision": 0.17313872917588088,
+        "recall": 0.3156706388316459,
+        "specificity": 0.9179428607099348,
+        "gmean": 0.5383006680761725,
+        "ks": 0.40044906935048724,
+        "threshold": 0.6699999999999999
+      },
+      "top_features": [
+        {
+          "feature": "zip_code_short",
+          "importance": 1888.0
+        },
+        {
+          "feature": "borrower_credit_score_at_origination",
+          "importance": 1832.0
+        },
+        {
+          "feature": "original_upb",
+          "importance": 1632.0
+        },
+        {
+          "feature": "debt_to_income_dti",
+          "importance": 1208.0
+        },
+        {
+          "feature": "co_borrower_credit_score_at_origination",
+          "importance": 1190.0
+        },
+        {
+          "feature": "original_combined_loan_to_value_ratio_cltv",
+          "importance": 1172.0
+        },
+        {
+          "feature": "original_interest_rate",
+          "importance": 896.0
+        },
+        {
+          "feature": "original_loan_to_value_ratio_ltv",
+          "importance": 623.0
+        },
+        {
+          "feature": "original_loan_term",
+          "importance": 375.0
+        },
+        {
+          "feature": "loan_purpose_P",
+          "importance": 282.0
+        },
+        {
+          "feature": "first_time_home_buyer_indicator_N",
+          "importance": 217.0
+        },
+        {
+          "feature": "property_state_FL",
+          "importance": 188.0
+        },
+        {
+          "feature": "mortgage_insurance_percentage",
+          "importance": 187.0
+        },
+        {
+          "feature": "occupancy_status_I",
+          "importance": 179.0
+        },
+        {
+          "feature": "occupancy_status_P",
+          "importance": 176.0
+        },
+        {
+          "feature": "number_of_units",
+          "importance": 172.0
+        },
+        {
+          "feature": "number_of_borrowers",
+          "importance": 158.0
+        },
+        {
+          "feature": "property_state_NV",
+          "importance": 154.0
+        },
+        {
+          "feature": "property_state_TX",
+          "importance": 146.0
+        },
+        {
+          "feature": "property_type_SF",
+          "importance": 127.0
+        },
+        {
+          "feature": "property_state_PR",
+          "importance": 126.0
+        },
+        {
+          "feature": "loan_purpose_C",
+          "importance": 119.0
+        },
+        {
+          "feature": "property_state_NY",
+          "importance": 95.0
+        },
+        {
+          "feature": "property_type_CO",
+          "importance": 94.0
+        },
+        {
+          "feature": "occupancy_status_S",
+          "importance": 93.0
+        }
+      ]
+    },
+    "origination_plus_first_12mo_performance": {
+      "name": "origination_plus_first_12mo_performance",
+      "n_features": 89,
+      "validation_auc": 0.822957756087438,
+      "test_auc": 0.9363513428583353,
+      "test_auc_calibrated": 0.9363165784075148,
+      "threshold": 0.7799999999999999,
+      "ece_uncalibrated": 0.3243617777817861,
+      "ece_calibrated": 0.034646333922165484,
+      "brier_uncalibrated": 0.16279930399320588,
+      "brier_calibrated": 0.02472674176466889,
+      "metrics": {
+        "auc": 0.9363513428583353,
+        "auc_ci_lo": 0.9350963725024645,
+        "auc_ci_hi": 0.9374833735645315,
+        "f1": 0.6311997865465002,
+        "precision": 0.5382019489629546,
+        "recall": 0.7630499059224084,
+        "specificity": 0.9643628035725955,
+        "gmean": 0.8578210457555463,
+        "ks": 0.7334576186153562,
+        "threshold": 0.7799999999999999
+      },
+      "top_features": [
+        {
+          "feature": "zip_code_short",
+          "importance": 1649.0
+        },
+        {
+          "feature": "borrower_credit_score_at_origination",
+          "importance": 1458.0
+        },
+        {
+          "feature": "input_upb_to_original_ratio",
+          "importance": 1172.0
+        },
+        {
+          "feature": "original_combined_loan_to_value_ratio_cltv",
+          "importance": 1072.0
+        },
+        {
+          "feature": "debt_to_income_dti",
+          "importance": 1037.0
+        },
+        {
+          "feature": "co_borrower_credit_score_at_origination",
+          "importance": 1007.0
+        },
+        {
+          "feature": "input_upb_last",
+          "importance": 880.0
+        },
+        {
+          "feature": "original_upb",
+          "importance": 754.0
+        },
+        {
+          "feature": "original_interest_rate",
+          "importance": 752.0
+        },
+        {
+          "feature": "original_loan_to_value_ratio_ltv",
+          "importance": 448.0
+        },
+        {
+          "feature": "input_month_count",
+          "importance": 295.0
+        },
+        {
+          "feature": "input_last_dq",
+          "importance": 258.0
+        },
+        {
+          "feature": "loan_purpose_P",
+          "importance": 239.0
+        },
+        {
+          "feature": "first_time_home_buyer_indicator_N",
+          "importance": 220.0
+        },
+        {
+          "feature": "input_max_dq",
+          "importance": 194.0
+        },
+        {
+          "feature": "input_avg_dq",
+          "importance": 179.0
+        },
+        {
+          "feature": "occupancy_status_I",
+          "importance": 178.0
+        },
+        {
+          "feature": "mortgage_insurance_percentage",
+          "importance": 164.0
+        },
+        {
+          "feature": "original_loan_term",
+          "importance": 163.0
+        },
+        {
+          "feature": "property_state_FL",
+          "importance": 163.0
+        },
+        {
+          "feature": "occupancy_status_P",
+          "importance": 159.0
+        },
+        {
+          "feature": "property_state_NV",
+          "importance": 153.0
+        },
+        {
+          "feature": "number_of_units",
+          "importance": 144.0
+        },
+        {
+          "feature": "property_state_TX",
+          "importance": 144.0
+        },
+        {
+          "feature": "number_of_borrowers",
+          "importance": 128.0
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "baseline": "origination_only",
+    "challenger": "origination_plus_first_12mo_performance",
+    "delong_challenger_vs_baseline": {
+      "auc_a": 0.9363513428583353,
+      "auc_b": 0.7666237357618366,
+      "diff": 0.1697276070964987,
+      "z": 182.9538498373089,
+      "p_value": 0.0
+    }
+  }
+}

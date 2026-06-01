@@ -1,0 +1,675 @@
+{
+  "dataset": "FICO HELOC",
+  "source_file": "data\\FICO\\heloc_dataset_v1.csv",
+  "n_rows": 10459,
+  "bad_rate": 0.5219428243617936,
+  "file_decision": {
+    "used": "data\\FICO\\heloc_dataset_v1.csv",
+    "reason": "heloc_dataset_v1.csv is the clean CSV without leading documentation/comment lines; data/FICO/dataset_ contains source comments before the CSV table."
+  },
+  "splits": {
+    "train": 8367,
+    "validation": 1674,
+    "test": 2092
+  },
+  "variants": {
+    "external_score_only": {
+      "name": "external_score_only",
+      "n_features": 1,
+      "validation_auc": 0.7885254576659038,
+      "test_auc": 0.7564235347985349,
+      "threshold": 0.41999999999999993,
+      "metrics": {
+        "auc": 0.7564235347985349,
+        "auc_ci_lo": 0.7335026604661739,
+        "auc_ci_hi": 0.7776734568113831,
+        "f1": 0.7252653927813163,
+        "precision": 0.6761678543151227,
+        "recall": 0.782051282051282,
+        "specificity": 0.591,
+        "gmean": 0.6798472679156016,
+        "ks": 0.38558241758241757,
+        "threshold": 0.41999999999999993
+      },
+      "top_features": [
+        {
+          "feature": "ExternalRiskEstimate",
+          "importance": 934.0
+        }
+      ]
+    },
+    "all_features_raw_codes": {
+      "name": "all_features_raw_codes",
+      "n_features": 23,
+      "validation_auc": 0.8208052059496568,
+      "test_auc": 0.7922463369963371,
+      "threshold": 0.41999999999999993,
+      "metrics": {
+        "auc": 0.7922463369963371,
+        "auc_ci_lo": 0.7714780325528844,
+        "auc_ci_hi": 0.8111142642136564,
+        "f1": 0.7589958158995815,
+        "precision": 0.6987673343605547,
+        "recall": 0.8305860805860806,
+        "specificity": 0.609,
+        "gmean": 0.7112151032401682,
+        "ks": 0.44757509157509157,
+        "threshold": 0.41999999999999993
+      },
+      "top_features": [
+        {
+          "feature": "MSinceMostRecentInqexcl7days",
+          "importance": 224.0
+        },
+        {
+          "feature": "ExternalRiskEstimate",
+          "importance": 210.0
+        },
+        {
+          "feature": "AverageMInFile",
+          "importance": 164.0
+        },
+        {
+          "feature": "NumSatisfactoryTrades",
+          "importance": 162.0
+        },
+        {
+          "feature": "MSinceOldestTradeOpen",
+          "importance": 133.0
+        },
+        {
+          "feature": "NetFractionRevolvingBurden",
+          "importance": 129.0
+        },
+        {
+          "feature": "PercentTradesNeverDelq",
+          "importance": 119.0
+        },
+        {
+          "feature": "PercentInstallTrades",
+          "importance": 116.0
+        },
+        {
+          "feature": "PercentTradesWBalance",
+          "importance": 83.0
+        },
+        {
+          "feature": "NumInqLast6M",
+          "importance": 66.0
+        },
+        {
+          "feature": "NumTotalTrades",
+          "importance": 64.0
+        },
+        {
+          "feature": "MSinceMostRecentTradeOpen",
+          "importance": 63.0
+        },
+        {
+          "feature": "MSinceMostRecentDelq",
+          "importance": 50.0
+        },
+        {
+          "feature": "NumBank2NatlTradesWHighUtilization",
+          "importance": 49.0
+        },
+        {
+          "feature": "MaxDelq2PublicRecLast12M",
+          "importance": 47.0
+        },
+        {
+          "feature": "NumRevolvingTradesWBalance",
+          "importance": 44.0
+        },
+        {
+          "feature": "NumInstallTradesWBalance",
+          "importance": 37.0
+        },
+        {
+          "feature": "NetFractionInstallBurden",
+          "importance": 29.0
+        },
+        {
+          "feature": "NumTradesOpeninLast12M",
+          "importance": 12.0
+        },
+        {
+          "feature": "NumInqLast6Mexcl7days",
+          "importance": 12.0
+        },
+        {
+          "feature": "NumTrades60Ever2DerogPubRec",
+          "importance": 9.0
+        },
+        {
+          "feature": "MaxDelqEver",
+          "importance": 4.0
+        },
+        {
+          "feature": "NumTrades90Ever2DerogPubRec",
+          "importance": 3.0
+        }
+      ]
+    },
+    "all_features_missing_indicators": {
+      "name": "all_features_missing_indicators",
+      "n_features": 46,
+      "validation_auc": 0.8178489702517162,
+      "test_auc": 0.7913063186813186,
+      "threshold": 0.41999999999999993,
+      "metrics": {
+        "auc": 0.7913063186813186,
+        "auc_ci_lo": 0.7707634580158071,
+        "auc_ci_hi": 0.8095602160721971,
+        "f1": 0.7513626834381552,
+        "precision": 0.6929621036349575,
+        "recall": 0.8205128205128205,
+        "specificity": 0.603,
+        "gmean": 0.7033983443037315,
+        "ks": 0.4351831501831502,
+        "threshold": 0.41999999999999993
+      },
+      "top_features": [
+        {
+          "feature": "AverageMInFile",
+          "importance": 174.0
+        },
+        {
+          "feature": "ExternalRiskEstimate",
+          "importance": 168.0
+        },
+        {
+          "feature": "MSinceMostRecentInqexcl7days",
+          "importance": 157.0
+        },
+        {
+          "feature": "MSinceOldestTradeOpen",
+          "importance": 141.0
+        },
+        {
+          "feature": "NumSatisfactoryTrades",
+          "importance": 135.0
+        },
+        {
+          "feature": "NetFractionRevolvingBurden",
+          "importance": 130.0
+        },
+        {
+          "feature": "PercentTradesNeverDelq",
+          "importance": 116.0
+        },
+        {
+          "feature": "PercentInstallTrades",
+          "importance": 112.0
+        },
+        {
+          "feature": "NumTotalTrades",
+          "importance": 77.0
+        },
+        {
+          "feature": "NumInqLast6M",
+          "importance": 57.0
+        },
+        {
+          "feature": "NumRevolvingTradesWBalance",
+          "importance": 55.0
+        },
+        {
+          "feature": "PercentTradesWBalance",
+          "importance": 49.0
+        },
+        {
+          "feature": "MSinceMostRecentDelq",
+          "importance": 46.0
+        },
+        {
+          "feature": "MSinceMostRecentTradeOpen",
+          "importance": 43.0
+        },
+        {
+          "feature": "NumBank2NatlTradesWHighUtilization",
+          "importance": 42.0
+        },
+        {
+          "feature": "NetFractionInstallBurden",
+          "importance": 39.0
+        },
+        {
+          "feature": "MaxDelq2PublicRecLast12M",
+          "importance": 32.0
+        },
+        {
+          "feature": "NumTradesOpeninLast12M",
+          "importance": 17.0
+        },
+        {
+          "feature": "NumInqLast6Mexcl7days",
+          "importance": 17.0
+        },
+        {
+          "feature": "NumInstallTradesWBalance",
+          "importance": 17.0
+        },
+        {
+          "feature": "NumBank2NatlTradesWHighUtilization_missing_code",
+          "importance": 14.0
+        },
+        {
+          "feature": "NumTrades60Ever2DerogPubRec",
+          "importance": 9.0
+        },
+        {
+          "feature": "MSinceMostRecentInqexcl7days_missing_code",
+          "importance": 8.0
+        },
+        {
+          "feature": "NumInstallTradesWBalance_missing_code",
+          "importance": 5.0
+        },
+        {
+          "feature": "NumTrades90Ever2DerogPubRec",
+          "importance": 4.0
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "baseline": "external_score_only",
+    "challenger": "all_features_missing_indicators",
+    "delong_challenger_vs_baseline": {
+      "auc_a": 0.7913063186813187,
+      "auc_b": 0.7564235347985347,
+      "diff": 0.034882783882783985,
+      "z": 6.124462504546979,
+      "p_value": 9.099023756675706e-10
+    }
+  },
+  "best_model": {
+    "name": "all_features_raw_codes",
+    "test_auc": 0.7922463369963371,
+    "ece_uncalibrated": 0.03527017310566462,
+    "ece_calibrated": 0.03455982623277573,
+    "brier_uncalibrated": 0.18566623807591562,
+    "brier_calibrated": 0.1872449983217167,
+    "top_features": [
+      {
+        "feature": "MSinceMostRecentInqexcl7days",
+        "importance": 224.0
+      },
+      {
+        "feature": "ExternalRiskEstimate",
+        "importance": 210.0
+      },
+      {
+        "feature": "AverageMInFile",
+        "importance": 164.0
+      },
+      {
+        "feature": "NumSatisfactoryTrades",
+        "importance": 162.0
+      },
+      {
+        "feature": "MSinceOldestTradeOpen",
+        "importance": 133.0
+      },
+      {
+        "feature": "NetFractionRevolvingBurden",
+        "importance": 129.0
+      },
+      {
+        "feature": "PercentTradesNeverDelq",
+        "importance": 119.0
+      },
+      {
+        "feature": "PercentInstallTrades",
+        "importance": 116.0
+      },
+      {
+        "feature": "PercentTradesWBalance",
+        "importance": 83.0
+      },
+      {
+        "feature": "NumInqLast6M",
+        "importance": 66.0
+      },
+      {
+        "feature": "NumTotalTrades",
+        "importance": 64.0
+      },
+      {
+        "feature": "MSinceMostRecentTradeOpen",
+        "importance": 63.0
+      },
+      {
+        "feature": "MSinceMostRecentDelq",
+        "importance": 50.0
+      },
+      {
+        "feature": "NumBank2NatlTradesWHighUtilization",
+        "importance": 49.0
+      },
+      {
+        "feature": "MaxDelq2PublicRecLast12M",
+        "importance": 47.0
+      },
+      {
+        "feature": "NumRevolvingTradesWBalance",
+        "importance": 44.0
+      },
+      {
+        "feature": "NumInstallTradesWBalance",
+        "importance": 37.0
+      },
+      {
+        "feature": "NetFractionInstallBurden",
+        "importance": 29.0
+      },
+      {
+        "feature": "NumTradesOpeninLast12M",
+        "importance": 12.0
+      },
+      {
+        "feature": "NumInqLast6Mexcl7days",
+        "importance": 12.0
+      },
+      {
+        "feature": "NumTrades60Ever2DerogPubRec",
+        "importance": 9.0
+      },
+      {
+        "feature": "MaxDelqEver",
+        "importance": 4.0
+      },
+      {
+        "feature": "NumTrades90Ever2DerogPubRec",
+        "importance": 3.0
+      }
+    ]
+  },
+  "reason_codes": {
+    "top_reasons": [
+      {
+        "reason": "Shorter credit history",
+        "count": 10
+      },
+      {
+        "reason": "Higher revolving utilization burden",
+        "count": 10
+      },
+      {
+        "reason": "Lower average account age",
+        "count": 10
+      },
+      {
+        "reason": "Higher share of trades with balances",
+        "count": 4
+      },
+      {
+        "reason": "Higher installment-trade concentration",
+        "count": 4
+      },
+      {
+        "reason": "Higher installment utilization burden",
+        "count": 1
+      },
+      {
+        "reason": "Fewer satisfactory trades",
+        "count": 1
+      }
+    ],
+    "high_risk_examples": [
+      {
+        "row_position": 787,
+        "actual_bad": 1,
+        "predicted_bad_probability": 0.9230643634908547,
+        "reasons": [
+          {
+            "feature": "MSinceOldestTradeOpen",
+            "reason": "Shorter credit history"
+          },
+          {
+            "feature": "NetFractionRevolvingBurden",
+            "reason": "Higher revolving utilization burden"
+          },
+          {
+            "feature": "AverageMInFile",
+            "reason": "Lower average account age"
+          },
+          {
+            "feature": "PercentTradesWBalance",
+            "reason": "Higher share of trades with balances"
+          }
+        ]
+      },
+      {
+        "row_position": 1275,
+        "actual_bad": 1,
+        "predicted_bad_probability": 0.9226508513669851,
+        "reasons": [
+          {
+            "feature": "MSinceOldestTradeOpen",
+            "reason": "Shorter credit history"
+          },
+          {
+            "feature": "NetFractionRevolvingBurden",
+            "reason": "Higher revolving utilization burden"
+          },
+          {
+            "feature": "AverageMInFile",
+            "reason": "Lower average account age"
+          },
+          {
+            "feature": "PercentTradesWBalance",
+            "reason": "Higher share of trades with balances"
+          }
+        ]
+      },
+      {
+        "row_position": 640,
+        "actual_bad": 1,
+        "predicted_bad_probability": 0.9177183021104997,
+        "reasons": [
+          {
+            "feature": "MSinceOldestTradeOpen",
+            "reason": "Shorter credit history"
+          },
+          {
+            "feature": "NetFractionRevolvingBurden",
+            "reason": "Higher revolving utilization burden"
+          },
+          {
+            "feature": "AverageMInFile",
+            "reason": "Lower average account age"
+          },
+          {
+            "feature": "PercentTradesWBalance",
+            "reason": "Higher share of trades with balances"
+          }
+        ]
+      },
+      {
+        "row_position": 1029,
+        "actual_bad": 1,
+        "predicted_bad_probability": 0.9164684002193254,
+        "reasons": [
+          {
+            "feature": "MSinceOldestTradeOpen",
+            "reason": "Shorter credit history"
+          },
+          {
+            "feature": "NetFractionRevolvingBurden",
+            "reason": "Higher revolving utilization burden"
+          },
+          {
+            "feature": "NetFractionInstallBurden",
+            "reason": "Higher installment utilization burden"
+          },
+          {
+            "feature": "AverageMInFile",
+            "reason": "Lower average account age"
+          }
+        ]
+      },
+      {
+        "row_position": 2047,
+        "actual_bad": 1,
+        "predicted_bad_probability": 0.9154952265445895,
+        "reasons": [
+          {
+            "feature": "MSinceOldestTradeOpen",
+            "reason": "Shorter credit history"
+          },
+          {
+            "feature": "NetFractionRevolvingBurden",
+            "reason": "Higher revolving utilization burden"
+          },
+          {
+            "feature": "AverageMInFile",
+            "reason": "Lower average account age"
+          },
+          {
+            "feature": "PercentInstallTrades",
+            "reason": "Higher installment-trade concentration"
+          }
+        ]
+      },
+      {
+        "row_position": 1045,
+        "actual_bad": 1,
+        "predicted_bad_probability": 0.9152967397133315,
+        "reasons": [
+          {
+            "feature": "MSinceOldestTradeOpen",
+            "reason": "Shorter credit history"
+          },
+          {
+            "feature": "NetFractionRevolvingBurden",
+            "reason": "Higher revolving utilization burden"
+          },
+          {
+            "feature": "AverageMInFile",
+            "reason": "Lower average account age"
+          },
+          {
+            "feature": "PercentInstallTrades",
+            "reason": "Higher installment-trade concentration"
+          }
+        ]
+      },
+      {
+        "row_position": 99,
+        "actual_bad": 1,
+        "predicted_bad_probability": 0.9152567096903508,
+        "reasons": [
+          {
+            "feature": "MSinceOldestTradeOpen",
+            "reason": "Shorter credit history"
+          },
+          {
+            "feature": "AverageMInFile",
+            "reason": "Lower average account age"
+          },
+          {
+            "feature": "NetFractionRevolvingBurden",
+            "reason": "Higher revolving utilization burden"
+          },
+          {
+            "feature": "PercentInstallTrades",
+            "reason": "Higher installment-trade concentration"
+          }
+        ]
+      },
+      {
+        "row_position": 1103,
+        "actual_bad": 1,
+        "predicted_bad_probability": 0.9150938873628923,
+        "reasons": [
+          {
+            "feature": "MSinceOldestTradeOpen",
+            "reason": "Shorter credit history"
+          },
+          {
+            "feature": "AverageMInFile",
+            "reason": "Lower average account age"
+          },
+          {
+            "feature": "NetFractionRevolvingBurden",
+            "reason": "Higher revolving utilization burden"
+          },
+          {
+            "feature": "PercentInstallTrades",
+            "reason": "Higher installment-trade concentration"
+          }
+        ]
+      },
+      {
+        "row_position": 474,
+        "actual_bad": 1,
+        "predicted_bad_probability": 0.9149602988975728,
+        "reasons": [
+          {
+            "feature": "MSinceOldestTradeOpen",
+            "reason": "Shorter credit history"
+          },
+          {
+            "feature": "AverageMInFile",
+            "reason": "Lower average account age"
+          },
+          {
+            "feature": "NumSatisfactoryTrades",
+            "reason": "Fewer satisfactory trades"
+          },
+          {
+            "feature": "NetFractionRevolvingBurden",
+            "reason": "Higher revolving utilization burden"
+          }
+        ]
+      },
+      {
+        "row_position": 108,
+        "actual_bad": 1,
+        "predicted_bad_probability": 0.9124051325041674,
+        "reasons": [
+          {
+            "feature": "MSinceOldestTradeOpen",
+            "reason": "Shorter credit history"
+          },
+          {
+            "feature": "AverageMInFile",
+            "reason": "Lower average account age"
+          },
+          {
+            "feature": "NetFractionRevolvingBurden",
+            "reason": "Higher revolving utilization burden"
+          },
+          {
+            "feature": "PercentTradesWBalance",
+            "reason": "Higher share of trades with balances"
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "splits": {
+      "test_size": 0.2,
+      "validation_size": 0.2,
+      "random_state": 42
+    },
+    "booster": {
+      "n_estimators": 500,
+      "learning_rate": 0.03,
+      "max_depth": 4,
+      "num_leaves": 24,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_alpha": 0.1,
+      "reg_lambda": 0.1,
+      "min_child_samples": 20
+    },
+    "comparison": {
+      "baseline": "external_score_only",
+      "challenger": "all_features_missing_indicators"
+    }
+  }
+}

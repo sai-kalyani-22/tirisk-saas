@@ -1,0 +1,296 @@
+{
+  "dataset": "Freddie Mac Single-Family Loan-Level Dataset",
+  "quarters": [
+    "2018Q1",
+    "2018Q2",
+    "2018Q3",
+    "2018Q4",
+    "2019Q1",
+    "2019Q2",
+    "2019Q3",
+    "2019Q4"
+  ],
+  "mode": "full",
+  "max_loans_per_quarter": null,
+  "label": {
+    "name": "target_default_13_36",
+    "definition": "Positive if loan ages 12-35 contain Current Loan Delinquency Status >= 3, credit-event-style zero balance code in {03, 06, 09, 15}, nonzero actual loss, credit-event zero balance removal UPB, or delinquent accrued interest with 90+ DQ. Loan ages 0-11 are used as first 12 monthly observations."
+  },
+  "n_rows": 2636797,
+  "positive_rate": 0.04900870260395472,
+  "target_component_rates": {
+    "serious_dq": 0.04899201569176542,
+    "credit_event_zero_balance": 0.00020100144228016035,
+    "loss_event": 0.0002969511873686143
+  },
+  "split_counts": {
+    "train": 1162884,
+    "validation": 571856,
+    "test": 902057
+  },
+  "variants": {
+    "origination_only": {
+      "name": "origination_only",
+      "n_features": 92,
+      "validation_auc": 0.7544644525370934,
+      "test_auc": 0.750564856928231,
+      "test_auc_calibrated": 0.7504069187014509,
+      "threshold": 0.6599999999999999,
+      "ece_uncalibrated": 0.33113588655148496,
+      "ece_calibrated": 0.008206098142057446,
+      "brier_uncalibrated": 0.1774986363868075,
+      "brier_calibrated": 0.038842795947650804,
+      "metrics": {
+        "auc": 0.750564856928231,
+        "auc_ci_lo": 0.7483991739744454,
+        "auc_ci_hi": 0.7527517754505676,
+        "f1": 0.1876830209027658,
+        "precision": 0.1310833995899067,
+        "recall": 0.3303018320811915,
+        "specificity": 0.9038816278257006,
+        "gmean": 0.5464007299183984,
+        "ks": 0.3720881623457551,
+        "threshold": 0.6599999999999999
+      },
+      "top_features": [
+        {
+          "feature": "credit_score",
+          "importance": 1960.0
+        },
+        {
+          "feature": "original_upb",
+          "importance": 1638.0
+        },
+        {
+          "feature": "postal_code",
+          "importance": 1575.0
+        },
+        {
+          "feature": "original_dti",
+          "importance": 1329.0
+        },
+        {
+          "feature": "original_cltv",
+          "importance": 1102.0
+        },
+        {
+          "feature": "original_interest_rate",
+          "importance": 1033.0
+        },
+        {
+          "feature": "msa",
+          "importance": 1017.0
+        },
+        {
+          "feature": "original_ltv",
+          "importance": 588.0
+        },
+        {
+          "feature": "number_of_borrowers",
+          "importance": 527.0
+        },
+        {
+          "feature": "original_loan_term",
+          "importance": 336.0
+        },
+        {
+          "feature": "loan_purpose_P",
+          "importance": 266.0
+        },
+        {
+          "feature": "occupancy_status_I",
+          "importance": 184.0
+        },
+        {
+          "feature": "number_of_units",
+          "importance": 181.0
+        },
+        {
+          "feature": "property_state_FL",
+          "importance": 170.0
+        },
+        {
+          "feature": "property_state_TX",
+          "importance": 158.0
+        },
+        {
+          "feature": "channel_R",
+          "importance": 126.0
+        },
+        {
+          "feature": "first_time_homebuyer_flag_N",
+          "importance": 124.0
+        },
+        {
+          "feature": "loan_purpose_C",
+          "importance": 116.0
+        },
+        {
+          "feature": "property_state_NY",
+          "importance": 109.0
+        },
+        {
+          "feature": "property_state_NV",
+          "importance": 95.0
+        },
+        {
+          "feature": "channel_C",
+          "importance": 94.0
+        },
+        {
+          "feature": "mortgage_insurance_percentage",
+          "importance": 90.0
+        },
+        {
+          "feature": "property_state_LA",
+          "importance": 82.0
+        },
+        {
+          "feature": "property_state_UT",
+          "importance": 81.0
+        },
+        {
+          "feature": "channel_B",
+          "importance": 79.0
+        }
+      ]
+    },
+    "origination_plus_first_12mo_performance": {
+      "name": "origination_plus_first_12mo_performance",
+      "n_features": 100,
+      "validation_auc": 0.8653147725209938,
+      "test_auc": 0.9421746139209415,
+      "test_auc_calibrated": 0.9420952264334157,
+      "threshold": 0.7999999999999999,
+      "ece_uncalibrated": 0.31518799486408694,
+      "ece_calibrated": 0.02485035884748254,
+      "brier_uncalibrated": 0.14882441793468087,
+      "brier_calibrated": 0.020005936505453428,
+      "metrics": {
+        "auc": 0.9421746139209415,
+        "auc_ci_lo": 0.9407042008827701,
+        "auc_ci_hi": 0.9435912549911579,
+        "f1": 0.673241512214476,
+        "precision": 0.5905926809864758,
+        "recall": 0.7827863450639251,
+        "specificity": 0.9761781322544734,
+        "gmean": 0.8741503945424998,
+        "ks": 0.7691749918932747,
+        "threshold": 0.7999999999999999
+      },
+      "top_features": [
+        {
+          "feature": "input_upb_to_original_ratio",
+          "importance": 1102.0
+        },
+        {
+          "feature": "credit_score",
+          "importance": 998.0
+        },
+        {
+          "feature": "postal_code",
+          "importance": 875.0
+        },
+        {
+          "feature": "original_dti",
+          "importance": 737.0
+        },
+        {
+          "feature": "input_upb_last",
+          "importance": 728.0
+        },
+        {
+          "feature": "original_cltv",
+          "importance": 608.0
+        },
+        {
+          "feature": "original_upb",
+          "importance": 565.0
+        },
+        {
+          "feature": "msa",
+          "importance": 537.0
+        },
+        {
+          "feature": "original_interest_rate",
+          "importance": 499.0
+        },
+        {
+          "feature": "input_month_count",
+          "importance": 349.0
+        },
+        {
+          "feature": "original_ltv",
+          "importance": 344.0
+        },
+        {
+          "feature": "number_of_borrowers",
+          "importance": 320.0
+        },
+        {
+          "feature": "input_last_dq",
+          "importance": 252.0
+        },
+        {
+          "feature": "input_avg_dq",
+          "importance": 239.0
+        },
+        {
+          "feature": "input_max_dq",
+          "importance": 181.0
+        },
+        {
+          "feature": "loan_purpose_P",
+          "importance": 172.0
+        },
+        {
+          "feature": "occupancy_status_I",
+          "importance": 129.0
+        },
+        {
+          "feature": "property_state_FL",
+          "importance": 121.0
+        },
+        {
+          "feature": "property_state_TX",
+          "importance": 118.0
+        },
+        {
+          "feature": "number_of_units",
+          "importance": 116.0
+        },
+        {
+          "feature": "original_loan_term",
+          "importance": 100.0
+        },
+        {
+          "feature": "channel_C",
+          "importance": 93.0
+        },
+        {
+          "feature": "loan_purpose_C",
+          "importance": 91.0
+        },
+        {
+          "feature": "first_time_homebuyer_flag_N",
+          "importance": 87.0
+        },
+        {
+          "feature": "channel_R",
+          "importance": 80.0
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "baseline": "origination_only",
+    "challenger": "origination_plus_first_12mo_performance",
+    "delong_challenger_vs_baseline": {
+      "auc_a": 0.9421746139209415,
+      "auc_b": 0.7505648569282312,
+      "diff": 0.19160975699271032,
+      "z": 165.13776784417973,
+      "p_value": 0.0
+    }
+  }
+}

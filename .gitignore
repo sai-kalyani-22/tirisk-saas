@@ -1,0 +1,42 @@
+﻿# Dependencies and build artifacts
+node_modules/
+.next/
+dist/
+build/
+coverage/
+.cache/
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Client/user uploads and generated private artifacts
+uploads/
+storage/
+tmp/
+*.csv
+!website/demo_data/*.csv
+
+# Research assets should stay in the research repository
+/data/
+/cache/
+/results/
+/paper/
+/configs/
